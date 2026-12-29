@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پنل مدیریت سفارش‌ها | قالب‌ساز</title>
+  <meta name="description" content="پنل مدیریت نمایشی قالب‌ساز برای بررسی درخواست‌های قالب اختصاصی: مشاهدهٔ نقشه و عکس فروشنده، تأیید سفارش، رد با ذکر علت و حذف درخواست.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F5F2EB">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="admin">
+  <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="قالب‌ساز — صفحهٔ اصلی">
+        <span class="brand-mark"><span class="icon" data-icon="box"></span></span>
+        <span class="brand-name">قالب‌ساز</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="منوی اصلی">
+        <a class="nav-link" href="/">خانه</a>
+        <a class="nav-link" href="/gallery.html">گالری قالب‌ها</a>
+        <a class="nav-link" href="/order.html">سفارش قالب</a>
+        <a class="nav-link" href="/track.html">پیگیری سفارش</a>
+        <a class="nav-link" href="/contact.html">تماس</a>
+        <a class="btn btn--primary btn--sm nav-cta-mobile" href="/order.html">سفارش قالب اختصاصی</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn--primary btn--sm header-cta" href="/order.html">سفارش قالب</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="باز کردن منو"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <span class="eyebrow">مدیریت</span>
+        <h1>پنل مدیریت سفارش‌ها</h1>
+        <p class="lead">درخواست‌های ثبت‌شده را ببینید، نقشه و عکس فروشنده را پیش‌نمایش بگیرید و هر درخواست را تأیید یا با ذکر علت رد کنید. این پنل نمایشی است و داده‌ها فقط در همین مرورگر می‌مانند.</p>
+      </div>
+    </div>
+
+    <section class="section section--flush-top" aria-label="مدیریت سفارش‌ها">
+      <div class="container">
+        <div class="admin-wrap">
+          <!-- ورود -->
+          <section class="card login-card" id="admin-login" aria-labelledby="login-title">
+            <span class="login-icon"><span class="icon" data-icon="lock"></span></span>
+            <div>
+              <h2 id="login-title">ورود به پنل مدیریت</h2>
+              <p>برای دیدن درخواست‌ها، رمز مدیر را وارد کنید. این نسخه نمایشی است و ورود فقط در همین نشست مرورگر معتبر می‌ماند.</p>
+            </div>
+            <form class="login-form" id="admin-login-form" novalidate>
+              <div class="field">
+                <label class="field-label" for="admin-pass">رمز ورود <span class="req" aria-hidden="true">*</span></label>
+                <input class="input input--code" id="admin-pass" name="admin-pass" type="password" inputmode="numeric" maxlength="4" autocomplete="off" dir="ltr" placeholder="••••" aria-required="true" aria-describedby="admin-pass-error">
+                <p class="field-error" id="admin-pass-error" role="alert" hidden></p>
+              </div>
+              <button class="btn btn--primary" type="submit">ورود به پنل<span class="icon" data-icon="arrow-left"></span></button>
+            </form>
+            <p class="demo-hint"><span class="icon" data-icon="lock"></span><span>رمز نمایشی: <b>1234</b></span></p>
+          </section>
+
+          <!-- پنل -->
+          <section id="admin-panel" aria-label="فهرست درخواست‌ها" hidden>
+            <div class="admin-top">
+              <div>
+                <h2>درخواست‌های قالب اختصاصی</h2>
+                <p>پس از تأیید، پیام «از سمت ما تأیید شد» و پس از رد، علت رد برای سفارش‌دهنده در صفحهٔ پیگیری نمایش داده می‌شود.</p>
+              </div>
+              <button class="btn btn--line btn--sm" id="admin-logout" type="button"><span class="icon" data-icon="logout"></span>خروج از پنل</button>
+            </div>
+
+            <div class="stats" id="admin-stats" aria-live="polite"></div>
+
+            <div class="tabs" id="admin-tabs" role="tablist" aria-label="صافی وضعیت درخواست‌ها">
+              <button class="tab" type="button" role="tab" data-filter="all" aria-selected="true">همه <span class="tab-count">0</span></button>
+              <button class="tab" type="button" role="tab" data-filter="pending" aria-selected="false">در انتظار بررسی <span class="tab-count">0</span></button>
+              <button class="tab" type="button" role="tab" data-filter="approved" aria-selected="false">تأییدشده <span class="tab-count">0</span></button>
+              <button class="tab" type="button" role="tab" data-filter="rejected" aria-selected="false">ردشده <span class="tab-count">0</span></button>
+            </div>
+
+            <div class="order-list" id="admin-list" aria-live="polite"></div>
+            <div class="empty-state" id="admin-empty" hidden></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="قالب‌ساز — صفحهٔ اصلی">
+            <span class="brand-mark"><span class="icon" data-icon="box"></span></span>
+            <span class="brand-name">قالب‌ساز</span>
+          </a>
+          <p>قالب‌ساز، کارگاه طراحی و ساخت قالب اختصاصی برای برندها و کارگاه‌های کوچک است؛ از قالب سیلیکونی و رزینی تا قطعات صنعتی، با نام و نقش اختصاصی شما.</p>
+        </div>
+        <div>
+          <h2 class="footer-title">دسترسی سریع</h2>
+          <nav class="footer-links" aria-label="پیوندهای پانویس">
+            <a href="/gallery.html">گالری قالب‌ها</a>
+            <a href="/order.html">سفارش قالب اختصاصی</a>
+            <a href="/track.html">پیگیری سفارش</a>
+            <a href="/contact.html">تماس با ما</a>
+            <a href="/admin.html">پنل مدیریت</a>
+          </nav>
+        </div>
+        <div>
+          <h2 class="footer-title">اطلاعات تماس</h2>
+          <div class="footer-contact">
+            <div class="fc-row"><span class="icon" data-icon="phone"></span><a href="tel:+982191001234">021-91001234</a></div>
+            <div class="fc-row"><span class="icon" data-icon="mail"></span><a href="mailto:hello@ghalbsaz.example">hello@ghalbsaz.example</a></div>
+            <div class="fc-row"><span class="icon" data-icon="pin"></span><span>تهران، خیابان نمونه، پلاک 12، کارگاه قالب‌ساز</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> قالب‌ساز — نسخهٔ نمایشی</span>
+        <a href="/admin.html">ورود به پنل مدیریت</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- پیش‌نمایش فایل -->
+  <dialog class="dialog" id="admin-preview-dialog" aria-labelledby="admin-preview-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="admin-preview-title">پیش‌نمایش فایل</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="بستن پنجره"><span class="icon" data-icon="close"></span></button>
+      </div>
+      <img class="dialog-preview-img" src="/assets/img/samples/sample-blueprint-1.svg" alt="">
+      <div class="dialog-meta">
+        <span class="ltr" id="admin-preview-name" dir="ltr"></span>
+        <span id="admin-preview-size"></span>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn--line" data-close-dialog>بستن</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- رد سفارش با علت -->
+  <dialog class="dialog" id="reject-dialog" aria-labelledby="reject-title">
+    <form class="dialog-inner" id="reject-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="reject-title">رد سفارش <span id="reject-code" class="ltr" dir="ltr"></span></h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="بستن پنجره"><span class="icon" data-icon="close"></span></button>
+      </div>
+      <p class="dialog-text">علت رد را واضح و محترمانه بنویسید؛ همین متن برای سفارش‌دهنده در صفحهٔ پیگیری نمایش داده می‌شود.</p>
+      <div class="field">
+        <label class="field-label" for="reject-reason">علت رد <span class="req" aria-hidden="true">*</span></label>
+        <textarea class="textarea" id="reject-reason" name="reject-reason" maxlength="300" placeholder="مثلاً: نقشهٔ ارسالی کیفیت کافی ندارد؛ لطفاً عکس واضح‌تری از طرح بفرستید." aria-required="true" aria-describedby="reject-reason-error"></textarea>
+        <p class="field-error" id="reject-reason-error" role="alert" hidden></p>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn--ghost" data-close-dialog>انصراف</button>
+        <button type="submit" class="btn btn--danger-solid" id="reject-confirm">ثبت رد سفارش</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- حذف سفارش -->
+  <dialog class="dialog" id="delete-dialog" aria-labelledby="delete-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="delete-title">حذف سفارش</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="بستن پنجره"><span class="icon" data-icon="close"></span></button>
+      </div>
+      <p class="dialog-text">آیا از حذف سفارش <b id="delete-order-code" class="ltr" dir="ltr"></b> مطمئن هستید؟ این کار برگشت‌پذیر نیست و سفارش از فهرست و صفحهٔ پیگیری حذف می‌شود.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn--ghost" data-close-dialog>انصراف</button>
+        <button type="button" class="btn btn--danger-solid" id="delete-confirm">حذف سفارش</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <button class="to-top" type="button" aria-label="بازگشت به بالا"><span class="icon" data-icon="up"></span></button>
+
+  <script src="/assets/js/common.js"></script>
+  <script src="/assets/js/templates.js"></script>
+  <script src="/assets/js/store.js"></script>
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>
