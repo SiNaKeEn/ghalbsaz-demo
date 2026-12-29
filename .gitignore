@@ -1,0 +1,13 @@
+# dependencies and caches
+node_modules/
+__pycache__/
+*.pyc
+
+# local environment and logs
+.env
+.env.*
+*.log
+
+# OS / editor files
+.DS_Store
+Thumbs.db
