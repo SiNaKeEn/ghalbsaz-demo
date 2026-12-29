@@ -1,0 +1,10 @@
+services:
+  - type: web
+    runtime: static
+    name: ghalbsaz-demo
+    buildCommand: echo done
+    staticPublishPath: ./public
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /404.html
