@@ -211,6 +211,7 @@
       };
       setOpen(false);
       toggle.addEventListener('click', function (e) {
+        /* دکمه آیکون خود را بازنویسی می‌کند؛ بدون توقف رویداد، بررسی «کلیک بیرون» منو را فوراً می‌بندد. */
         e.stopPropagation();
         setOpen(!body.classList.contains('nav-open'));
       });
