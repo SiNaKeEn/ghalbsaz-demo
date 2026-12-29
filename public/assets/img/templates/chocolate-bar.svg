@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img"><rect width="400" height="300" fill="#EFE9DD"/><circle cx="320" cy="62" r="92" fill="#E9CDBB"/><circle cx="50" cy="270" r="62" fill="#E9CDBB" opacity=".7"/><ellipse cx="200" cy="234" rx="112" ry="10" fill="#1C2422" opacity=".08"/>
+  <g stroke="#8A938F" stroke-width="1.5" fill="none" stroke-linecap="round">
+    <path d="M338 58V218"/>
+    <path d="M332 58H344M332 218H344"/>
+  </g>
+  <text x="347" y="142" text-anchor="start" font-family="Tahoma, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#5E6864" direction="ltr">10 cm</text><rect x="92" y="58" width="216" height="160" rx="16" fill="#fff" stroke="#1C2422" stroke-width="4"/><rect x="105" y="72" width="58" height="62" rx="9" fill="#E6F0EE" stroke="#0E5B51" stroke-width="3"/><rect x="171" y="72" width="58" height="62" rx="9" fill="#F3EDE2" stroke="#1C2422" stroke-width="2.5"/><rect x="237" y="72" width="58" height="62" rx="9" fill="#F3EDE2" stroke="#1C2422" stroke-width="2.5"/><rect x="105" y="142" width="58" height="62" rx="9" fill="#F3EDE2" stroke="#1C2422" stroke-width="2.5"/><rect x="171" y="142" width="58" height="62" rx="9" fill="#F3EDE2" stroke="#1C2422" stroke-width="2.5"/><rect x="237" y="142" width="58" height="62" rx="9" fill="#F3EDE2" stroke="#1C2422" stroke-width="2.5"/><rect x="176" y="218" width="48" height="16" rx="7" fill="#fff" stroke="#1C2422" stroke-width="4"/>
+  <g stroke="#8A938F" stroke-width="1.5" fill="none" stroke-linecap="round">
+    <path d="M92 266H308"/>
+    <path d="M92 260V272M308 260V272"/>
+  </g>
+  <text x="200" y="259" text-anchor="middle" font-family="Tahoma, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#5E6864" direction="ltr">20 cm</text></svg>

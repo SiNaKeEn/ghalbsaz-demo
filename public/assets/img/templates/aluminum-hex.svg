@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img"><rect width="400" height="300" fill="#EFE9DD"/><circle cx="320" cy="62" r="92" fill="#D3D7D0"/><circle cx="50" cy="270" r="62" fill="#D3D7D0" opacity=".7"/>
+  <g stroke="#8A938F" stroke-width="1.5" fill="none" stroke-linecap="round">
+    <path d="M94 276H304"/>
+    <path d="M94 270V282M304 270V282"/>
+  </g>
+  <text x="199" y="269" text-anchor="middle" font-family="Tahoma, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#5E6864" direction="ltr">12 cm</text><polygon points="304.0,138.0 260.0,214.2 172.0,214.2 128.0,138.0 172.0,61.8 260.0,61.8" fill="#C7CDC7" stroke="#1C2422" stroke-width="4" stroke-linejoin="round"/><g stroke="#1C2422" stroke-width="4" stroke-linecap="round"><path d="M232.0 245.7L260.0 214.2"/><path d="M278.0 166.0L304.0 138.0"/><path d="M232.0 86.3L260.0 61.8"/></g><polygon points="278.0,166.0 232.0,245.7 140.0,245.7 94.0,166.0 140.0,86.3 232.0,86.3" fill="#E7EAE5" stroke="#1C2422" stroke-width="4" stroke-linejoin="round"/><polygon points="226.0,166.0 206.0,200.6 166.0,200.6 146.0,166.0 166.0,131.4 206.0,131.4" fill="#F0EDE6" stroke="#1C2422" stroke-width="3.5" stroke-linejoin="round"/></svg>

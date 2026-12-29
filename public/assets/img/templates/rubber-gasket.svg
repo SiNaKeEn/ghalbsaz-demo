@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img"><rect width="400" height="300" fill="#EFE9DD"/><circle cx="320" cy="62" r="92" fill="#D3D7D0"/><circle cx="50" cy="270" r="62" fill="#D3D7D0" opacity=".7"/><g stroke="#0E5B51" stroke-width="1.5" stroke-dasharray="7 6" opacity=".4" fill="none"><path d="M24 150H372"/><path d="M150 16V284"/></g><circle cx="150" cy="150" r="82" fill="#2F3B39" stroke="#1C2422" stroke-width="3"/><circle cx="150" cy="150" r="48" fill="#EFE9DD" stroke="#1C2422" stroke-width="3"/><path d="M88.9 127.8A65 65 0 0 1 122.5 91.1" fill="none" stroke="#7C8986" stroke-width="5" stroke-linecap="round" opacity=".8"/><circle cx="292" cy="104" r="46" fill="#2F3B39" stroke="#1C2422" stroke-width="3"/><circle cx="292" cy="104" r="23" fill="#EFE9DD" stroke="#1C2422" stroke-width="3"/><circle cx="300" cy="214" r="36" fill="#2F3B39" stroke="#1C2422" stroke-width="3"/><circle cx="300" cy="214" r="16" fill="#EFE9DD" stroke="#1C2422" stroke-width="3"/>
+  <g stroke="#8A938F" stroke-width="1.5" fill="none" stroke-linecap="round">
+    <path d="M42 68V232"/>
+    <path d="M36 68H48M36 232H48"/>
+  </g>
+  <text x="33" y="154" text-anchor="end" font-family="Tahoma, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#5E6864" direction="ltr">12 cm</text>
+  <g stroke="#8A938F" stroke-width="1.5" fill="none" stroke-linecap="round">
+    <path d="M68 270H232"/>
+    <path d="M68 264V276M232 264V276"/>
+  </g>
+  <text x="150" y="263" text-anchor="middle" font-family="Tahoma, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#5E6864" direction="ltr">16 cm</text></svg>
