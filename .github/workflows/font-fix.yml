@@ -1,0 +1,33 @@
+name: font-fix
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch font-face src
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("public/assets/css/main.css")
+          s = p.read_text(encoding="utf-8")
+          old = '  src: url("../fonts/Vazirmatn-Variable.woff2") format("woff2");\n'
+          new = '  src: url("../fonts/Vazirmatn-Variable.woff2") format("woff2"),\n       url("https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/fonts/webfonts/Vazirmatn%5Bwght%5D.woff2") format("woff2-variations");\n'
+          if old not in s:
+              raise SystemExit("old src line not found")
+          if s.count(old) != 1:
+              raise SystemExit("old src line not unique")
+          p.write_text(s.replace(old, new), encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f .github/workflows/font-fix.yml
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Load Vazirmatn from jsDelivr CDN as fallback"
+          git push
