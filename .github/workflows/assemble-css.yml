@@ -1,0 +1,26 @@
+name: assemble-css
+on:
+  push:
+    paths:
+      - 'public/assets/css/.parts/READY'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble main.css from parts
+        run: |
+          set -e
+          dir=public/assets/css/.parts
+          test -f "$dir/part-2"
+          test -f "$dir/part-3"
+          { cat public/assets/css/main.css; cat "$dir/part-2"; cat "$dir/part-3"; } > /tmp/main.css
+          cp /tmp/main.css public/assets/css/main.css
+          rm -rf "$dir" .github/workflows/assemble-css.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Complete main.css from parts"
+          git push
