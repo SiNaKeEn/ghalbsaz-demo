@@ -1,8 +1,7 @@
-name: assemble-css
+name: assemble-assets
 on:
   push:
-    paths:
-      - 'public/assets/css/.parts/READY'
+    branches: [main]
 permissions:
   contents: write
 jobs:
@@ -10,17 +9,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble main.css from parts
+      - name: Assemble
         run: |
-          set -e
-          dir=public/assets/css/.parts
-          test -f "$dir/part-2"
-          test -f "$dir/part-3"
-          { cat public/assets/css/main.css; cat "$dir/part-2"; cat "$dir/part-3"; } > /tmp/main.css
-          cp /tmp/main.css public/assets/css/main.css
-          rm -rf "$dir" .github/workflows/assemble-css.yml
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          shopt -s nullglob
+          dirs=(public/assets/css/.parts-* public/assets/js/.parts-* public/assets/fonts/.parts-*)
+          for d in "${dirs[@]}"; do
+            [ -f "$d/READY" ] || continue
+            name="${d##*/.parts-}"
+            base="$(dirname "$d")/$name"
+            tmp="/tmp/out-$name"
+            if [[ "$name" == *.woff2 ]]; then
+              cat "$d"/b64-* > "$tmp"
+              base64 -d "$tmp" > "$base"
+            else
+              if [ -f "$base" ]; then cp "$base" "$tmp"; else : > "$tmp"; fi
+              cat "$d"/part-* >> "$tmp"
+              cp "$tmp" "$base"
+            fi
+            rm -rf "$d"
+          done
+          rm -f .github/workflows/assemble-css.yml
           git add -A
-          git commit -m "Complete main.css from parts"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Assemble remaining assets"
           git push
