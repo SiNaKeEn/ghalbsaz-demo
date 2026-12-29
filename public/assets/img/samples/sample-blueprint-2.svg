@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#E7E0D2" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="480" fill="#F8F5EE"/>
+  <rect x="20" y="20" width="600" height="440" rx="14" fill="#FCFAF5" stroke="#C7BFAD" stroke-width="2"/>
+  <rect x="36" y="36" width="568" height="408" fill="url(#grid)"/>
+  <g fill="none" stroke="#0E5B51" stroke-width="2.5" stroke-linecap="round" opacity=".6">
+    <path d="M40 58V40H58"/><path d="M582 40H600V58"/><path d="M40 422V440H58"/><path d="M600 422V440H582"/>
+  </g>
+  <g>
+    <rect x="48" y="50" width="132" height="30" rx="9" fill="#E6F0EE" stroke="#BFDAD4" stroke-width="1.5"/>
+    <rect x="58" y="61" width="52" height="7" rx="3.5" fill="#0E5B51"/>
+    <rect x="118" y="61" width="28" height="7" rx="3.5" fill="#9AA39F" opacity=".6"/>
+  </g>
+  
+  <g stroke="#8A938F" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M210 390H430"/><path d="M210 384V396M430 384V396"/>
+  </g>
+  <text x="320" y="376" text-anchor="middle" font-family="Tahoma, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#5E6864" direction="ltr">Ø 16 cm</text>
+  <g stroke="#0E5B51" stroke-width="1.6" stroke-dasharray="9 7" opacity=".5" fill="none">
+    <path d="M320 96V368"/><path d="M184 232H456"/>
+  </g>
+  <circle cx="320" cy="232" r="110" fill="#FFFFFF" stroke="#1C2422" stroke-width="3.5"/>
+  <circle cx="320" cy="232" r="58" fill="#EFE9DD" stroke="#1C2422" stroke-width="3.5"/>
+  <circle cx="379.4" cy="291.4" r="10" fill="#EFE9DD" stroke="#1C2422" stroke-width="2.5"/><circle cx="260.6" cy="291.4" r="10" fill="#EFE9DD" stroke="#1C2422" stroke-width="2.5"/><circle cx="260.6" cy="172.6" r="10" fill="#EFE9DD" stroke="#1C2422" stroke-width="2.5"/><circle cx="379.4" cy="172.6" r="10" fill="#EFE9DD" stroke="#1C2422" stroke-width="2.5"/>
+  <g>
+    <rect x="48" y="372" width="140" height="44" rx="9" fill="#FFFFFF" stroke="#C7BFAD" stroke-width="2"/>
+    <rect x="60" y="383" width="40" height="7" rx="3.5" fill="#0E5B51"/>
+    <rect x="60" y="398" width="84" height="6" rx="3" fill="#DDD6C7"/>
+  </g>
+</svg>
